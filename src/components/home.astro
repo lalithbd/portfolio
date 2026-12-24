@@ -1,14 +1,17 @@
 ---
 import LetterGlitch from "../React/LetterGlitch.tsx";
 import LogoWall from "../components/logoWall.astro";
-import SkillsList from "../React/SkillsList.tsx";
+import SkillCards from "../components/skillCards.astro";
+import { siteConfig, base } from "@/config";
+
+const cvUrl = `${base}${siteConfig.cvFile}`;
 ---
 
 <section class="text-[var(--white)] mt-12 md:mt-0" id="home">
   <div class="max-w-5xl mx-auto space-y-8 md:py-36 pb-14">
     <div class="text-left space-y-4">
       <p class="text-md md:text-lg text-[var(--white-icon)] shiny-white">
-        Hi, I'm Your Name
+        Hi, I'm {siteConfig.name}
       </p>
       <div
         class="flex flex-col lg:flex-row lg:items-center space-y-4 lg:space-y-0 lg:space-x-8 md:gap-4"
@@ -16,19 +19,18 @@ import SkillsList from "../React/SkillsList.tsx";
         <h1
           class="text-[var(--white)] text-5xl md:text-6xl font-medium text-pretty leading-none"
         >
-          Software <br /> Developer
+          {siteConfig.title}
         </h1>
         <p class="text-md md:text-2xl text-[var(--white-icon)]">
-          Transforming ideas into interactive and seamless digital experiences
-          with cutting-edge <span class="text-[var(--sec)] shiny-sec"
-            >frontend</span
-          > development.
+          Transforming ideas into reliable and scalable systems with
+          cutting-edge <span class="text-[var(--sec)] shiny-sec">backend</span
+          > engineering.
         </p>
       </div>
       <div class="flex justify-start gap-2 pt-3 md:pt-6">
         <a
           target="_blank"
-          href="https://github.com"
+          href={siteConfig.github}
           aria-label="GitHub"
           class="text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
         >
@@ -45,7 +47,7 @@ import SkillsList from "../React/SkillsList.tsx";
         </a>
         <a
           target="_blank"
-          href="https://linkedin.com"
+          href={siteConfig.linkedin}
           aria-label="LinkedIn"
           class="text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
         >
@@ -62,7 +64,7 @@ import SkillsList from "../React/SkillsList.tsx";
         </a>
         <a
           target="_blank"
-          href="mailto:hello@example.com"
+          href={`mailto:${siteConfig.email}`}
           aria-label="Email"
           class="text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
         >
@@ -78,15 +80,40 @@ import SkillsList from "../React/SkillsList.tsx";
             ></path>
           </svg>
         </a>
+        <a
+          href={cvUrl}
+          download
+          aria-label="Download CV"
+          class="flex items-center gap-2 text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] px-4 py-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            class="size-5"
+          >
+            <path d="M13 10H18L12 16L6 10H11V3H13V10ZM4 19H20V12H22V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V12H4V19Z"></path>
+          </svg>
+          <span class="text-sm font-medium">CV</span>
+        </a>
       </div>
     </div>
 
     <LogoWall />
 
-    <div class="flex flex-col lg:flex-row items-center gap-8">
-      <SkillsList client:load />
+    <div class="flex flex-col lg:flex-row items-start gap-8">
+      <div class="flex-1 min-w-0 w-full pt-3 md:pt-9">
+        <h3
+          class="text-[var(--white)] text-3xl md:text-4xl font-semibold md:mb-6"
+        >
+          What I do?
+        </h3>
+        <div class="mt-4">
+          <SkillCards />
+        </div>
+      </div>
       <div
-        class="flex justify-center md:w-full md:h-[292px] size-[290px] pt-3 md:pt-9 md:ml-16"
+        class="shrink-0 size-[290px] self-center lg:self-start pt-3 md:pt-9"
       >
         <LetterGlitch
           client:load

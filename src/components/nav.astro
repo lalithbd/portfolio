@@ -17,6 +17,16 @@ const navItems: NavItem[] = [
     icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M4 5V19H20V7H11.5858L9.58579 5H4ZM12.4142 5H21C21.5523 5 22 5.44772 22 6V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H10.4142L12.4142 5Z"></path></svg>`,
   },
   {
+    label: "Docs",
+    href: "#docs",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M21 8V20.993C21 21.549 20.555 22 20.007 22H3.993C3.445 22 3 21.556 3 21.008V2.992C3 2.455 3.447 2 4.002 2H14.997L21 8ZM19 9H14V4H5V20H19V9ZM8 7V9H11V7H8ZM8 11V13H16V11H8ZM8 15V17H16V15H8Z"></path></svg>`,
+  },
+  {
+    label: "Hobbies",
+    href: "#hobbies",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 21.5C9.5 20 2 16 2 9C2 5.5 4.5 3 7.5 3C9.36 3 11 4 12 5C13 4 14.64 3 16.5 3C19.5376 3 22 5.5 22 9C22 16 14.5 20 12 21.5Z"></path></svg>`,
+  },
+  {
     label: "Contact",
     href: "#contact",
     icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M21.7267 2.95694L16.2734 22.0432C16.1225 22.5716 15.7979 22.5956 15.5563 22.1126L11 13L1.9229 9.36919C1.41322 9.16532 1.41953 8.86022 1.95695 8.68108L21.0432 2.31901C21.5716 2.14285 21.8747 2.43866 21.7267 2.95694ZM19.0353 5.09647L6.81221 9.17085L12.4488 11.4255L15.4895 17.5068L19.0353 5.09647Z"></path></svg>`,
@@ -103,8 +113,25 @@ const navItems: NavItem[] = [
 
 <script>
   const nav = document.getElementById("main-nav");
+  const navList = nav?.querySelector("ul");
   const maxScroll = 1000;
   let rafId: number | null = null;
+
+  // Collapsed width = the ul's natural content width + padding buffer.
+  // Measured via fit-content so gaps, space-x margins and the loaded
+  // font are all accounted for. Re-measured once webfonts finish loading
+  // and on resize (items are stretched flex-1 on mobile, so skip < md).
+  let minWidth = 528;
+  const computeMinWidth = () => {
+    if (!navList || window.innerWidth < 768) return;
+    const prev = navList.style.width;
+    navList.style.width = "fit-content";
+    minWidth = navList.offsetWidth + 32;
+    navList.style.width = prev;
+  };
+  computeMinWidth();
+  document.fonts?.ready.then(computeMinWidth);
+  window.addEventListener("resize", computeMinWidth);
 
   function updateNav() {
     if (window.scrollY > 0) {
@@ -113,9 +140,11 @@ const navItems: NavItem[] = [
       const scrollProgress = Math.min(window.scrollY / maxScroll, 1);
       const easeProgress = 1 - Math.pow(1 - scrollProgress, 4);
 
-      const minWidth = 528;
       const maxWidth = window.innerWidth * 0.8;
-      const currentWidth = maxWidth - (maxWidth - minWidth) * easeProgress;
+      const currentWidth = Math.max(
+        minWidth,
+        maxWidth - (maxWidth - minWidth) * easeProgress
+      );
 
       if (window.innerWidth >= 768) {
         nav?.style.setProperty("width", `${currentWidth}px`);

@@ -3,14 +3,19 @@ import Layout from "@/layouts/Layout.astro";
 import Nav from "@/components/nav.astro";
 import Home from "@/components/home.astro";
 import Projects from "@/components/projects.astro";
+import Docs from "@/components/docs.astro";
+import Hobbies from "@/components/hobbies.astro";
 import Contact from "@/components/contact.astro";
 import Footer from "@/components/footer.astro";
+import { siteConfig } from "@/config";
 ---
 
-<Layout title="Your name">
+<Layout title={siteConfig.name}>
   <Nav />
   <Home />
   <Projects />
+  <Docs />
+  <Hobbies />
   <Contact />
   <Footer />
 </Layout>

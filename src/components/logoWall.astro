@@ -1,19 +1,16 @@
 ---
+import { base } from "@/config";
+
 const technologies = [
-  "astro",
-  "vue",
-  "react",
-  "typeScript",
-  "tailwindcss",
-  "next",
-  "nodejs",
-  "HTML5",
-  "CSS3",
-  "javaScript",
-  "git",
-  "supabase",
+  "java",
+  "go",
+  "spring",
   "mysql",
+  "postgresql",
+  "docker",
+  "git",
   "bash",
+  "github",
 ];
 ---
 
@@ -29,7 +26,7 @@ const technologies = [
           aria-hidden={index >= technologies.length ? "true" : "false"}
         >
           <img
-            src={`/svg/${tech}.svg`}
+            src={`${base}svg/${tech}.svg`}
             alt={tech}
             class="h-7 w-auto object-contain transition-transform group-hover:scale-110 opacity-60"
             width="30"

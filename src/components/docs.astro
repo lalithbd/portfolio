@@ -1,0 +1,68 @@
+---
+interface Doc {
+  title: string;
+  description: string;
+  type: string; // e.g. "Guide", "Write-up", "API docs"
+  link: string;
+}
+
+const docs: Doc[] = [
+  {
+    title: "Doc Title One",
+    description:
+      "Short description of the document — what it covers and who it's for.",
+    type: "Guide",
+    link: "https://github.com",
+  },
+  {
+    title: "Doc Title Two",
+    description:
+      "Short description of the document — what it covers and who it's for.",
+    type: "Write-up",
+    link: "https://github.com",
+  },
+];
+---
+
+<section
+  id="docs"
+  class="py-12 border-t border-[#ffffff10] text-[var(--white)]"
+>
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">Knowledge base</h2>
+    <h3 class="text-4xl md:text-5xl font-medium mb-8">Documentation</h3>
+
+    <div class="flex flex-col gap-4">
+      {
+        docs.map((doc) => (
+          <a
+            href={doc.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-center gap-4 bg-[#1414149c] rounded-2xl border border-[var(--white-icon-tr)] p-5 hover:bg-opacity-80 transition-all"
+          >
+            <span class="shrink-0 text-xs text-[var(--sec)] border border-[var(--sec)] rounded-full px-3 py-1">
+              {doc.type}
+            </span>
+            <span class="flex-grow min-w-0">
+              <span class="block text-lg font-semibold truncate group-hover:text-white transition-colors">
+                {doc.title}
+              </span>
+              <span class="block text-sm text-[var(--white-icon)] mt-1">
+                {doc.description}
+              </span>
+            </span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="size-6 shrink-0 text-[var(--white-icon)] group-hover:text-white group-hover:translate-x-1 transition-all"
+            >
+              <path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z" />
+            </svg>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
