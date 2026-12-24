@@ -11,12 +11,11 @@ export const siteConfig = {
   title: "Backend Developer",
   description:
     "Lalith Rupasinghe - Backend Developer building reliable APIs, services, and distributed systems.",
-  location: "Sri Lanka",
+  location: "Malaysia, Sri Lanka",
   email: "lalithbuddhika16@gmail.com",
   github: "https://github.com/lalithbd",
   linkedin: "https://www.linkedin.com/in/lalith-rupasinghe/",
-  // Drop your CV PDF into public/ with this filename
-  cvFile: "cv.pdf",
+  cvFile: "Lalith_Rupasinghe_CV.pdf",
 };
 
 export interface Skill {
