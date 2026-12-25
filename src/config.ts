@@ -42,8 +42,8 @@ export const skillCards: SkillCard[] = [
   {
     title: "Backend & Frameworks",
     skills: [
-      { name: "Spring Boot", level: 4 },
-      { name: "REST APIs", level: 4 },
+      { name: "Spring Boot", level: 5 },
+      { name: "REST APIs", level: 5 },
       { name: "JPA / Hibernate", level: 4 },
       "Microservices",
     ],
@@ -51,10 +51,11 @@ export const skillCards: SkillCard[] = [
   {
     title: "Data & Messaging",
     skills: [
-      { name: "MySQL", level: 4 },
-      { name: "PostgreSQL", level: 3 },
-      "Redis",
-      "Kafka",
+      { name: "MySQL", level: 5 },
+      { name: "PostgreSQL", level: 4 },
+      { name: "Redis", level: 4 },
+      { name: "Kafka", level: 4 },
+      { name: "Oracle", level: 4 },
     ],
   },
   {
