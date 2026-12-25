@@ -20,19 +20,19 @@ interface OtherProject {
 const codeProjects: Project[] = [
   {
     title: "AI-powered-email-triage",
-    image: "https://placehold.co/600x400/1a1a1a/ffffff?text=Project+One",
+    image: "public/images/triage.webp",
     link: "https://github.com/lalithbd/AI-powered---email-triage",
     status: "Deployed",
   },
   {
     title: "Spring Authorization Server",
-    image: "https://placehold.co/600x400/1a1a1a/ffffff?text=Project+Two",
+    image: "public/images/spring_sec.jpg",
     link: "https://github.com/lalithbd/authorization-server",
     status: "On Development",
   },
   {
     title: "Project Three",
-    image: "https://placehold.co/600x400/1a1a1a/ffffff?text=Project+Three",
+    image: "public/images/mcp.webp",
     link: "https://github.com/lalithbd/mcp-with-spring-ai",
     status: "Tested",
   }
@@ -112,52 +112,7 @@ const otherProjects: OtherProject[] = [
       }
     </div>
 
-    <h4 class="text-xl text-[var(--white-icon)] mt-12 mb-6">Beyond code</h4>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      {
-        otherProjects.map((project) => (
-          <div class="group bg-[#1414149c] rounded-2xl border border-[var(--white-icon-tr)] overflow-hidden hover:bg-opacity-80 transition-all">
-            <div class="overflow-hidden">
-              <img
-                src={project.image}
-                alt={project.title}
-                class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-300"
-                loading="lazy"
-              />
-            </div>
-            <div class="p-5">
-              <div class="flex items-center gap-3">
-                <h4 class="text-xl font-semibold flex-grow">{project.title}</h4>
-                <span class="text-xs text-[var(--sec)] border border-[var(--sec)] rounded-full px-3 py-0.5">
-                  {project.status}
-                </span>
-              </div>
-              <p class="mt-2 text-sm text-[var(--white-icon)]">
-                {project.description}
-              </p>
-              {project.link && (
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 mt-3 text-sm text-[var(--white-icon)] hover:text-white transition-colors"
-                >
-                  View
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    class="size-4"
-                  >
-                    <path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z" />
-                  </svg>
-                </a>
-              )}
-            </div>
-          </div>
-        ))
-      }
-    </div>
+
     <a
       target="_blank"
       href={siteConfig.github}
