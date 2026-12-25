@@ -1,6 +1,6 @@
 ---
 
-import { siteConfig } from "@/config";
+import { siteConfig, base } from "@/config";
 
 interface Project {
   title: string;
@@ -20,19 +20,19 @@ interface OtherProject {
 const codeProjects: Project[] = [
   {
     title: "AI-powered-email-triage",
-    image: "public/images/triage.webp",
+    image: `${base}images/triage.webp`,
     link: "https://github.com/lalithbd/AI-powered---email-triage",
     status: "Deployed",
   },
   {
     title: "Spring Authorization Server",
-    image: "public/images/spring_sec.jpg",
+    image: `${base}images/Spring_sec.jpg`,
     link: "https://github.com/lalithbd/authorization-server",
     status: "On Development",
   },
   {
     title: "Project Three",
-    image: "public/images/mcp.webp",
+    image: `${base}images/mcp.webp`,
     link: "https://github.com/lalithbd/mcp-with-spring-ai",
     status: "Tested",
   }
