@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
+import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
@@ -8,7 +9,7 @@ export default defineConfig({
   // the repository name (user site vs project site). Defaults work for local dev.
   site: process.env.SITE_URL ?? "https://lalithbd.github.io",
   base: process.env.BASE_PATH ?? "/",
-  integrations: [tailwind()],
+  integrations: [tailwind(), sitemap()],
   vite: {
     resolve: {
       alias: {

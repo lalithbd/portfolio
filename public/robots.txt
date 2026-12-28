@@ -3,3 +3,5 @@
 
 User-agent: *
 Allow: /
+
+Sitemap: https://lalithbd.github.io/portfolio/sitemap-index.xml

@@ -22,7 +22,7 @@ const fallbackIcon =
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
   {
     skillCards.map((card) => (
-      <div class="bg-[#1414149c] rounded-2xl border border-[var(--white-icon-tr)] p-5 hover:bg-opacity-80 transition-all">
+      <div class="bg-[#1414149c] rounded-2xl border border-[var(--white-icon-tr)] p-5 hover:bg-[#1a1a1a] hover:border-[#f3f3f330] transition-all">
         <div class="flex items-center gap-3 mb-4 pb-3 border-b border-[var(--white-icon-tr)]">
           <span class="text-[var(--sec)]" set:html={cardIcons[card.title] ?? fallbackIcon} />
           <h4 class="text-[var(--white)] text-lg font-semibold">{card.title}</h4>
@@ -41,7 +41,7 @@ const fallbackIcon =
                   )}
                 </span>
                 {typeof skill.level === "number" && (
-                  <span class="flex gap-1" aria-label={`level ${skill.level} of 5`}>
+                  <span class="flex gap-1" role="img" aria-label={`level ${skill.level} of 5`}>
                     {Array.from({ length: 5 }, (_, i) => (
                       <span
                         class={`w-1.5 h-1.5 rounded-full ${

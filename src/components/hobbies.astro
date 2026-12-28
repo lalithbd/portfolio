@@ -1,34 +1,5 @@
 ---
-interface Hobby {
-  icon: string; // text glyph shown large on the card
-  title: string;
-  description: string;
-  link?: string;
-  linkLabel?: string;
-}
-
-// Chess gets the wide feature card; the rest render as small cards.
-const featured: Hobby = {
-  icon: "♞",
-  title: "Chess",
-  description:
-    "Rapid player. Always up for a game — challenge me or follow along on my profile.",
-  link: "https://www.chess.com/member/llbd",
-  linkLabel: "Chess.com profile",
-};
-
-const hobbies: Hobby[] = [
-  {
-    icon: "♪",
-    title: "Music",
-    description: "Always something playing while I code.",
-  },
-  {
-    icon: "✈",
-    title: "Travel",
-    description: "Exploring new places whenever I get the chance.",
-  },
-];
+import { featuredHobby as featured, hobbies } from "@/config";
 ---
 
 <section
@@ -77,7 +48,7 @@ const hobbies: Hobby[] = [
 
       {
         hobbies.map((hobby) => (
-          <div class="bg-[#1414149c] rounded-2xl border border-[var(--white-icon-tr)] p-6 hover:bg-opacity-80 transition-all">
+          <div class="bg-[#1414149c] rounded-2xl border border-[var(--white-icon-tr)] p-6 hover:bg-[#1a1a1a] hover:border-[#f3f3f330] transition-all">
             <span
               class="text-3xl text-[var(--sec)] leading-none select-none"
               aria-hidden="true"

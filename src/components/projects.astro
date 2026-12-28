@@ -1,58 +1,5 @@
 ---
-
-import { siteConfig, base } from "@/config";
-
-interface Project {
-  title: string;
-  image: string;
-  link: string;
-  status: string;
-}
-
-interface OtherProject {
-  title: string;
-  image: string;
-  description: string;
-  link?: string;
-  status: string;
-}
-
-const codeProjects: Project[] = [
-  {
-    title: "AI-powered-email-triage",
-    image: `${base}images/triage.webp`,
-    link: "https://github.com/lalithbd/AI-powered---email-triage",
-    status: "Deployed",
-  },
-  {
-    title: "Spring Authorization Server",
-    image: `${base}images/Spring_sec.jpg`,
-    link: "https://github.com/lalithbd/authorization-server",
-    status: "On Development",
-  },
-  {
-    title: "Project Three",
-    image: `${base}images/mcp.webp`,
-    link: "https://github.com/lalithbd/mcp-with-spring-ai",
-    status: "Tested",
-  }
-];
-
-const otherProjects: OtherProject[] = [
-  {
-    title: "Community Project",
-    image: "https://placehold.co/600x400/1a1a1a/ffffff?text=Other+One",
-    description: "Short description of what this is and your role in it.",
-    link: "https://example.com",
-    status: "Ongoing",
-  },
-  {
-    title: "Side Experiment",
-    image: "https://placehold.co/600x400/1a1a1a/ffffff?text=Other+Two",
-    description: "Short description of what this is and your role in it.",
-    status: "Completed",
-  },
-];
+import { siteConfig, codeProjects } from "@/config";
 ---
 
 <section
@@ -63,7 +10,6 @@ const otherProjects: OtherProject[] = [
     <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">My work</h2>
     <h3 class="text-4xl md:text-5xl font-medium mb-8">Projects</h3>
 
-    <h4 class="text-xl text-[var(--white-icon)] mb-6">Code</h4>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
       {
         codeProjects.map((project) => (
@@ -78,43 +24,59 @@ const otherProjects: OtherProject[] = [
                 <img
                   src={project.image}
                   alt={project.title}
+                  width={project.width}
+                  height={project.height}
+                  loading="lazy"
                   class="w-full h-48 md:h-72 object-cover group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
-              <div class="flex items-center px-3">
-                <div class="flex-grow">
-                  <h4 class="text-2xl font-semibold">{project.title}</h4>
-                  <span class="py-1 text-sm text-[var(--white-icon)]">
-                    {project.status}
-                  </span>
-                </div>
-                <div class="flex gap-2 ml-auto">
-                  <a
-                    target="_blank"
-                    href={project.link}
-                    aria-label="GitHub"
-                    class="size-14 flex justify-center items-center text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      class="size-7"
-                    >
-                      <path d="M24 12L18.3431 17.6569L16.9289 16.2426L21.1716 12L16.9289 7.75736L18.3431 6.34315L24 12ZM2.82843 12L7.07107 16.2426L5.65685 17.6569L0 12L5.65685 6.34315L7.07107 7.75736L2.82843 12ZM9.78845 21H7.66009L14.2116 3H16.3399L9.78845 21Z" />
-                    </svg>
-                  </a>
-                </div>
-              </div>
             </a>
+            <div class="flex items-start px-3">
+              <div class="flex-grow">
+                <h4 class="text-2xl font-semibold">
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-[var(--sec)] transition-colors"
+                  >
+                    {project.title}
+                  </a>
+                </h4>
+                <p class="mt-1 text-sm text-[var(--white-icon)]">
+                  {project.description}
+                </p>
+                <span class="inline-block mt-2 text-sm text-[var(--sec)]">
+                  {project.status}
+                </span>
+              </div>
+              <div class="flex gap-2 ml-auto">
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href={project.link}
+                  aria-label={`${project.title} on GitHub`}
+                  class="size-14 flex justify-center items-center text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="size-7"
+                  >
+                    <path d="M24 12L18.3431 17.6569L16.9289 16.2426L21.1716 12L16.9289 7.75736L18.3431 6.34315L24 12ZM2.82843 12L7.07107 16.2426L5.65685 17.6569L0 12L5.65685 6.34315L7.07107 7.75736L2.82843 12ZM9.78845 21H7.66009L14.2116 3H16.3399L9.78845 21Z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
           </div>
         ))
       }
     </div>
 
-
     <a
       target="_blank"
+      rel="noopener noreferrer"
       href={siteConfig.github}
       aria-label="GitHub"
       class="w-full flex items-center justify-center gap-2 mt-9 text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-[var(--white-icon-tr)] p-3 rounded-full bg-[#1414149c] hover:bg-[var(--white-icon-tr)] hover:scale-105"

@@ -30,7 +30,8 @@ const jsonLd = JSON.stringify({
     <title>{title} | Portfolio</title>
     <meta name="description" content={siteConfig.description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href={`${base}favicon.jpeg`} />
+    <meta name="theme-color" content="#101010" />
+    <link rel="icon" type="image/jpeg" href={`${base}favicon.jpeg`} />
     <link rel="canonical" href={canonical} />
 
     <link
@@ -44,9 +45,14 @@ const jsonLd = JSON.stringify({
     <meta property="og:title" content={`${siteConfig.name} | ${siteConfig.title}`} />
     <meta property="og:description" content={siteConfig.description} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:url" content={siteUrl} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={`${siteConfig.name} Portfolio`} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${siteConfig.name} | ${siteConfig.title}`} />
+    <meta name="twitter:description" content={siteConfig.description} />
+    <meta name="twitter:image" content={ogImage} />
 
     <!-- Structured Data (JSON-LD) -->
     <script is:inline type="application/ld+json" set:html={jsonLd} />
@@ -67,6 +73,7 @@ const jsonLd = JSON.stringify({
 
   :root {
     --background: #101010;
+    --component-bg: #141414;
     --sec: #a476ff;
     --white: #dfdfdf;
     --white-icon: #f3f3f398;
@@ -89,6 +96,28 @@ const jsonLd = JSON.stringify({
     color: var(--background);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Keep anchored sections clear of the fixed nav */
+  section[id] {
+    scroll-margin-top: 96px;
+  }
+
+  /* Clearance for the fixed bottom nav on mobile */
+  @media (max-width: 767px) {
+    body {
+      padding-bottom: 70px;
+    }
+  }
+
   /* Scrollbar styles */
 
   ::-webkit-scrollbar {
@@ -96,22 +125,22 @@ const jsonLd = JSON.stringify({
   }
 
   ::-webkit-scrollbar-track {
-    background: var(--container);
+    background: var(--background);
     border-radius: 30px;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--background);
+    background: #2d2d2d;
     border-radius: 10px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--pink);
+    background: var(--sec);
   }
 
   /* Scrollbar styles for Firefox */
   * {
     scrollbar-width: thin;
-    scrollbar-color: var(--line) var(--container);
+    scrollbar-color: #2d2d2d var(--background);
   }
 </style>

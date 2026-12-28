@@ -10,16 +10,21 @@ const cvUrl = `${base}${siteConfig.cvFile}`;
   <div class="max-w-5xl mx-auto space-y-8 md:py-36 pb-14">
     <div class="text-left space-y-4">
       <p class="text-md md:text-lg text-[var(--white-icon)] shiny-white">
-        Hi, I'm {siteConfig.name}
+        Hi, I'm
       </p>
       <div
         class="flex flex-col lg:flex-row lg:items-center space-y-4 lg:space-y-0 lg:space-x-8 md:gap-4"
       >
-        <h1
-          class="text-[var(--white)] text-5xl md:text-6xl font-medium text-pretty leading-none"
-        >
-          {siteConfig.title}
-        </h1>
+        <div>
+          <h1
+            class="text-[var(--white)] text-5xl md:text-6xl font-medium text-pretty leading-none"
+          >
+            {siteConfig.name}
+          </h1>
+          <p class="text-[var(--sec)] text-xl md:text-2xl font-medium mt-2">
+            {siteConfig.title}
+          </p>
+        </div>
         <p class="text-md md:text-2xl text-[var(--white-icon)]">
           Transforming ideas into reliable and scalable systems with
           cutting-edge <span class="text-[var(--sec)] shiny-sec">backend</span
@@ -29,9 +34,10 @@ const cvUrl = `${base}${siteConfig.cvFile}`;
       <div class="flex justify-start gap-2 pt-3 md:pt-6">
         <a
           target="_blank"
+          rel="noopener noreferrer"
           href={siteConfig.github}
           aria-label="GitHub"
-          class="text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
+          class="text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -46,9 +52,10 @@ const cvUrl = `${base}${siteConfig.cvFile}`;
         </a>
         <a
           target="_blank"
+          rel="noopener noreferrer"
           href={siteConfig.linkedin}
           aria-label="LinkedIn"
-          class="text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
+          class="text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -62,10 +69,9 @@ const cvUrl = `${base}${siteConfig.cvFile}`;
           </svg>
         </a>
         <a
-          target="_blank"
           href={`mailto:${siteConfig.email}`}
           aria-label="Email"
-          class="text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
+          class="text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -83,7 +89,7 @@ const cvUrl = `${base}${siteConfig.cvFile}`;
           href={cvUrl}
           download
           aria-label="Download CV"
-          class="flex items-center gap-2 text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] px-4 py-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
+          class="flex items-center gap-2 text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-[var(--white-icon-tr)] px-4 py-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -112,6 +118,20 @@ const cvUrl = `${base}${siteConfig.cvFile}`;
 </section>
 
 <style is:global>
+  .shiny-white {
+    background: linear-gradient(
+      135deg,
+      var(--white-icon) 25%,
+      #ffffff 50%,
+      var(--white-icon) 75%
+    );
+    background-size: 400% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 3s linear infinite;
+  }
+
   .shiny-sec {
     background: linear-gradient(135deg, #a476ff 25%, #eee5ff 50%, #a476ff 75%);
     background-size: 400% 100%;

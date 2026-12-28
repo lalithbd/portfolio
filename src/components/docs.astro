@@ -1,27 +1,5 @@
 ---
-interface Doc {
-  title: string;
-  description: string;
-  type: string; // e.g. "Guide", "Write-up", "API docs"
-  link: string;
-}
-
-const docs: Doc[] = [
-  {
-    title: "AI-Ready with Spring AI and MCP",
-    description:
-      "Make Your Spring Application AI-Ready with Spring AI and MCP",
-    type: "Guide",
-    link: "https://medium.com/@lalithbuddhika16/make-your-spring-application-ai-ready-with-spring-ai-and-mcp-47c26f858942",
-  },
-  {
-    title: "Self-Hosted Email Triage ",
-    description:
-      "Self-Hosted Email Triage Service with Quarkus and a Local LLM",
-    type: "Write-up",
-    link: "https://medium.com/@lalithbuddhika16/self-hosted-email-triage-service-with-quarkus-and-a-local-llm-8fbf8d498382",
-  },
-];
+import { docs } from "@/config";
 ---
 
 <section
@@ -39,7 +17,7 @@ const docs: Doc[] = [
             href={doc.link}
             target="_blank"
             rel="noopener noreferrer"
-            class="group flex items-center gap-4 bg-[#1414149c] rounded-2xl border border-[var(--white-icon-tr)] p-5 hover:bg-opacity-80 transition-all"
+            class="group flex items-center gap-4 bg-[#1414149c] rounded-2xl border border-[var(--white-icon-tr)] p-5 hover:bg-[#1a1a1a] hover:border-[#f3f3f330] transition-all"
           >
             <span class="shrink-0 text-xs text-[var(--sec)] border border-[var(--sec)] rounded-full px-3 py-1">
               {doc.type}
